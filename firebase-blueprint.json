@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Perfil de usuario de la aplicación",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "ID único de Firebase Auth" },
+        "displayName": { "type": "string", "description": "Nombre visible" },
+        "photoURL": { "type": "string", "description": "URL de la foto de perfil" },
+        "bio": { "type": "string", "description": "Biografía corta" },
+        "age": { "type": "number", "description": "Edad del usuario" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "interests": { "type": "array", "description": "Lista de intereses" },
+        "location": { "type": "object", "description": "Coordenadas geográficas" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL"]
+    },
+    "Swipe": {
+      "title": "Swipe",
+      "description": "Acción de deslizar (like/pass)",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "pass"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "type"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Conexión mutua entre dos usuarios",
+      "type": "object",
+      "properties": {
+        "users": { "type": "array", "description": "Lista de los dos UIDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["users", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Mensaje de chat",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "senderId", "text", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Petición de soporte o sugerencia del usuario",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["support", "bug", "suggestion", "deletion"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "pending", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Perfiles de usuario"
+    },
+    "/swipes/{swipeId}": {
+      "schema": "Swipe",
+      "description": "Registro de swipes"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Matches establecidos"
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Mensajes dentro de un match"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Tickets de soporte y sugerencias"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: #0B0B12;
+  --color-brand-plum: #1A1024;
+  --color-brand-accent: #FF4FA3;
+  --color-brand-secondary: #FF7A85;
+  --color-brand-white: #F8F7FB;
+  --color-brand-card: rgba(26, 16, 36, 0.7);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+.glass-card {
+  background-color: var(--color-brand-card);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 25px 80px -12px rgba(0, 0, 0, 0.8);
+}
+
+.premium-gradient {
+  background: radial-gradient(circle at top right, rgba(255, 79, 163, 0.12), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(255, 122, 133, 0.08), transparent 40%);
+}
+
+.glow-button {
+  box-shadow: 0 0 20px rgba(255, 79, 163, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(255, 79, 163, 0.5);
+  transform: translateY(-1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}

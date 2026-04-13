@@ -1,0 +1,5 @@
+{
+  "name": "Zelvy",
+  "description": "Real chemistry starts here. A modern dating app for genuine connections, better matches, and meaningful conversations.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
